@@ -50,6 +50,8 @@ describe('convertDataTypeToDimensionType', () => {
         ['FLOAT', DimensionType.NUMBER],
         [AthenaTypes.DOUBLE, DimensionType.NUMBER],
         [AthenaTypes.BIGINT, DimensionType.NUMBER],
+        [AthenaTypes.INT, DimensionType.NUMBER],
+        ['INT', DimensionType.NUMBER],
         ['decimal(10, 2)', DimensionType.NUMBER],
     ])('maps Athena %s columns to %s dimensions', (input, expected) => {
         expect(convertDataTypeToDimensionType(input)).toBe(expected);

@@ -41,6 +41,8 @@ export enum AthenaTypes {
     BOOLEAN = 'boolean',
     TINYINT = 'tinyint',
     SMALLINT = 'smallint',
+    // Glue and DESCRIBE report integer columns as int; query results say integer
+    INT = 'int',
     INTEGER = 'integer',
     BIGINT = 'bigint',
     REAL = 'real',
@@ -86,6 +88,7 @@ export const getAthenaNumericKind = (
     switch (normalizedType) {
         case AthenaTypes.TINYINT:
         case AthenaTypes.SMALLINT:
+        case AthenaTypes.INT:
         case AthenaTypes.INTEGER:
         case AthenaTypes.BIGINT:
             return { kind: 'integer' };
@@ -109,6 +112,7 @@ export const convertDataTypeToDimensionType = (
             return DimensionType.BOOLEAN;
         case AthenaTypes.TINYINT:
         case AthenaTypes.SMALLINT:
+        case AthenaTypes.INT:
         case AthenaTypes.INTEGER:
         case AthenaTypes.BIGINT:
         case AthenaTypes.REAL:
@@ -421,7 +425,8 @@ export class AthenaWarehouseClient extends WarehouseBaseClient<CreateAthenaCrede
                 return value.toLowerCase() === 'true';
             case AthenaTypes.TINYINT:
             case AthenaTypes.SMALLINT:
-            case AthenaTypes.INTEGER:
+            case AthenaTypes.INT:
+        case AthenaTypes.INTEGER:
             case AthenaTypes.BIGINT:
                 return parseInt(value, 10);
             case AthenaTypes.REAL:
